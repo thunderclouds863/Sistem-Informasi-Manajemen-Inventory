@@ -1,0 +1,78 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if is_edit %}Edit Season{% else %}Add Season{% endif %}{% endblock title %}
+
+{% block breadcrumbs %}
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<span class="crumb-sep">/</span>
+<a href="{% url 'season-list' %}">Seasons</a>
+<span class="crumb-sep">/</span>
+<span class="crumb-current">{% if is_edit %}Edit{% else %}Add{% endif %}</span>
+{% endblock breadcrumbs %}
+
+{% block content %}
+<div class="page-header-bar">
+    <div class="page-header-copy">
+        <div class="page-eyebrow">Catalog &amp; Storage</div>
+        <h1 class="page-title">{% if is_edit %}Edit Season{% else %}Add Season{% endif %}</h1>
+        <p class="page-subtitle">{% if is_edit %}Update season label or planning description.{% else %}Define a production quarter or purchasing cycle for grouping orders.{% endif %}</p>
+    </div>
+    <div class="page-actions">
+        <a href="{% url 'season-list' %}" class="btn-tarindo btn-secondary">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Seasons</span>
+        </a>
+    </div>
+</div>
+
+<div class="form-workspace">
+    <section class="surface-card">
+        <div class="surface-header">
+            <div>
+                <h2 class="surface-title">Season Details</h2>
+                <p class="surface-subtitle">Create a unique period code and brief description</p>
+            </div>
+        </div>
+        <div class="surface-body">
+            {% if form.non_field_errors %}
+            <div class="form-error-banner" role="alert">
+                <i data-lucide="alert-circle"></i>
+                <div>{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div>
+            </div>
+            {% endif %}
+
+            <form method="post" data-loading-form>
+                {% csrf_token %}
+
+                <div class="form-field">
+                    <label for="name" class="form-label">Season Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="description" class="form-label">Description</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<span class="field-error">{{ form.description.errors.0 }}</span>{% endif %}
+                </div>
+
+                <div class="form-actions">
+                    <a href="{% url 'season-list' %}" class="btn-tarindo btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-tarindo btn-brass">
+                        <i data-lucide="check"></i>
+                        <span>Save Season</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <aside class="guide-card">
+        <h3 class="guide-card-title">
+            <i data-lucide="calendar-range"></i>
+            <span>Planning Periods</span>
+        </h3>
+        <p>Seasons group orders by quarter or production wave so purchasing teams can review volume cleanly.</p>
+    </aside>
+</div>
+{% endblock content %}

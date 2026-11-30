@@ -1,0 +1,128 @@
+{% extends 'base/base.html' %}
+
+{% block title %}{% if is_edit %}Edit Buyer{% else %}Add Buyer{% endif %}{% endblock title %}
+
+{% block breadcrumbs %}
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<span class="crumb-sep">/</span>
+<a href="{% url 'buyer-list' %}">Buyers</a>
+<span class="crumb-sep">/</span>
+<span class="crumb-current">{% if is_edit %}Edit{% else %}Add{% endif %}</span>
+{% endblock breadcrumbs %}
+
+{% block content %}
+<div class="page-header-bar">
+    <div class="page-header-copy">
+        <div class="page-eyebrow">Partners</div>
+        <h1 class="page-title">{% if is_edit %}Edit Buyer{% else %}Add Buyer{% endif %}</h1>
+        <p class="page-subtitle">{% if is_edit %}Update buyer store details and contact email.{% else %}Register a hardware store or distributor account for order fulfillment.{% endif %}</p>
+    </div>
+    <div class="page-actions">
+        <a href="{% url 'buyer-list' %}" class="btn-tarindo btn-secondary">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Buyers</span>
+        </a>
+    </div>
+</div>
+
+<div class="form-workspace">
+    <section class="surface-card">
+        <div class="surface-header">
+            <div>
+                <h2 class="surface-title">Buyer Profile &amp; Credentials</h2>
+                <p class="surface-subtitle">Creates both the buyer record and a login account</p>
+            </div>
+        </div>
+        <div class="surface-body">
+            {% if form.non_field_errors %}
+            <div class="form-error-banner" role="alert">
+                <i data-lucide="alert-circle"></i>
+                <div>{% for e in form.non_field_errors %}<div>{{ e }}</div>{% endfor %}</div>
+            </div>
+            {% endif %}
+
+            <form method="post" data-loading-form>
+                {% csrf_token %}
+
+                <div class="form-field">
+                    <label for="name" class="form-label">Buyer / Store Name</label>
+                    {{ form.name }}
+                    {% if form.name.errors %}<span class="field-error">{{ form.name.errors.0 }}</span>{% endif %}
+                </div>
+
+                <div class="form-field">
+                    <label for="address" class="form-label">Address</label>
+                    {{ form.address }}
+                    {% if form.address.errors %}<span class="field-error">{{ form.address.errors.0 }}</span>{% endif %}
+                </div>
+
+                {% if not is_edit %}
+                <div class="form-grid-2 form-section-gap">
+                    <div class="form-field">
+                        <label for="email" class="form-label">Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+                    </div>
+                    <div class="form-field">
+                        <label for="username" class="form-label">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}<span class="field-error">{{ form.username.errors.0 }}</span>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form-grid-2 form-section-gap">
+                    <div class="form-field">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-password-wrap">
+                            {{ form.password }}
+                            <button type="button" class="password-toggle-btn" data-toggle-password="password" aria-label="Show password">
+                                <i data-lucide="eye" class="icon-eye"></i>
+                                <i data-lucide="eye-off" class="icon-eye-off" style="display:none"></i>
+                            </button>
+                        </div>
+                        {% if form.password.errors %}<span class="field-error">{{ form.password.errors.0 }}</span>{% endif %}
+                    </div>
+                    <div class="form-field">
+                        <label for="retype_password" class="form-label">Confirm Password</label>
+                        <div class="input-password-wrap">
+                            {{ form.retype_password }}
+                            <button type="button" class="password-toggle-btn" data-toggle-password="retype_password" aria-label="Show password">
+                                <i data-lucide="eye" class="icon-eye"></i>
+                                <i data-lucide="eye-off" class="icon-eye-off" style="display:none"></i>
+                            </button>
+                        </div>
+                        {% if form.retype_password.errors %}<span class="field-error">{{ form.retype_password.errors.0 }}</span>{% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="form-field">
+                    <label for="email" class="form-label">Email Address</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<span class="field-error">{{ form.email.errors.0 }}</span>{% endif %}
+                </div>
+                {% endif %}
+
+                <div class="form-actions">
+                    <a href="{% url 'buyer-list' %}" class="btn-tarindo btn-secondary">Cancel</a>
+                    <button type="submit" class="btn-tarindo btn-brass">
+                        <i data-lucide="check"></i>
+                        <span>{% if is_edit %}Save Changes{% else %}Create Buyer{% endif %}</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <aside class="guide-card">
+        <h3 class="guide-card-title">
+            <i data-lucide="store"></i>
+            <span>Buyer Accounts</span>
+        </h3>
+        <p>Registered buyers can be selected directly when creating new production or dispatch orders.</p>
+        <ul class="guide-list">
+            <li><i data-lucide="check-circle-2"></i><span>Include city or region in the address for courier dispatch planning.</span></li>
+            <li><i data-lucide="check-circle-2"></i><span>Both buyer name and username must be unique.</span></li>
+        </ul>
+    </aside>
+</div>
+{% endblock content %}

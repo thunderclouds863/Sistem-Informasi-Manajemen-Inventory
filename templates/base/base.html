@@ -1,0 +1,84 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Dashboard{% endblock title %} — PT TARINDO Inventory</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/tarindo-mark.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/css/tarindo.css' %}">
+    {% block extra_css %}{% endblock extra_css %}
+</head>
+<body>
+    <div class="app-shell">
+        {% include 'base/sidebar.html' %}
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <div class="app-main">
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button id="sidebarOpenBtn" type="button" class="menu-toggle-btn" aria-label="Open navigation" aria-expanded="false">
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <nav class="topbar-breadcrumbs" aria-label="Breadcrumb">
+                        {% block breadcrumbs %}
+                            <span class="crumb-current">Dashboard</span>
+                        {% endblock breadcrumbs %}
+                    </nav>
+                </div>
+
+                {% include 'base/navbar.html' %}
+            </header>
+
+            <main class="app-content">
+                {% if messages %}
+                <div class="flash-stack" role="status" aria-live="polite">
+                    {% for message in messages %}
+                    <div class="flash-alert flash-alert--{{ message.tags|default:'info' }}">
+                        <div class="flash-alert-body">
+                            {% if 'error' in message.tags %}
+                                <i data-lucide="alert-circle"></i>
+                            {% else %}
+                                <i data-lucide="check-circle-2"></i>
+                            {% endif %}
+                            <span>{{ message }}</span>
+                        </div>
+                        <button type="button" class="flash-close" data-dismiss-flash aria-label="Dismiss notification">
+                            <i data-lucide="x" style="width:16px;height:16px"></i>
+                        </button>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% block content %}{% endblock content %}
+            </main>
+
+            {% include 'base/footer.html' %}
+        </div>
+    </div>
+
+    <!-- Reusable Delete Confirmation Modal -->
+    <div id="confirmDeleteModal" class="tarindo-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="confirmDeleteTitle">
+        <div class="tarindo-modal">
+            <div class="tarindo-modal-head">
+                <span class="tarindo-modal-icon"><i data-lucide="trash-2"></i></span>
+                <h2 id="confirmDeleteTitle" class="tarindo-modal-title">Confirm Deletion</h2>
+            </div>
+            <p id="confirmDeleteMessage" class="tarindo-modal-text">Are you sure you want to delete this record? This action cannot be undone.</p>
+            <div class="tarindo-modal-actions">
+                <button id="confirmDeleteCancel" type="button" class="btn-tarindo btn-secondary btn-sm">Cancel</button>
+                <button id="confirmDeleteSubmit" type="button" class="btn-tarindo btn-danger btn-sm">Delete Record</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="{% static 'assets/js/tarindo.js' %}"></script>
+    {% block extra_js %}{% endblock extra_js %}
+</body>
+</html>

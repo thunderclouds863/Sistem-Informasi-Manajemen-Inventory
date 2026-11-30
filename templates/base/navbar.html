@@ -1,0 +1,41 @@
+<div class="topbar-right">
+    <span class="topbar-pill">
+        <span class="topbar-pill-dot"></span>
+        Juwana Foundry
+    </span>
+
+    <div id="userDropdown" class="user-dropdown">
+        <button id="userDropdownTrigger" type="button" class="user-dropdown-trigger" aria-haspopup="true" aria-expanded="false">
+            <span class="user-avatar-sm">{{ request.user.username|default:"TR"|slice:":2" }}</span>
+            <span class="user-trigger-name">{{ request.user.username|default:"Account" }}</span>
+            <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--text-muted)"></i>
+        </button>
+
+        <div class="user-dropdown-menu" role="menu">
+            <div class="dropdown-user-header">
+                <strong>{{ request.user.username|default:"User" }}</strong>
+                <span>
+                    {% if request.user.is_admin or request.user.is_superuser or request.user.is_staff %}Administrator Account{% elif request.user.is_supplier %}Supplier Partner{% elif request.user.is_buyer %}Buyer Partner{% else %}Inventory Staff{% endif %}
+                </span>
+            </div>
+            <a href="{% url 'profile' %}" class="dropdown-link" role="menuitem">
+                <i data-lucide="user-cog"></i>
+                <span>Account &amp; Password</span>
+            </a>
+            {% if request.user.is_staff or request.user.is_superuser %}
+            <a href="/admin/" class="dropdown-link" role="menuitem" target="_blank" rel="noopener noreferrer">
+                <i data-lucide="sliders-horizontal"></i>
+                <span>Django Admin CMS</span>
+            </a>
+            {% endif %}
+            <a href="{% url 'order-list' %}" class="dropdown-link" role="menuitem">
+                <i data-lucide="clipboard-list"></i>
+                <span>Orders</span>
+            </a>
+            <a href="{% url 'logout' %}" class="dropdown-link dropdown-link--danger" role="menuitem">
+                <i data-lucide="log-out"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </div>
+</div>
