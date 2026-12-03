@@ -80,7 +80,7 @@ def dashboard(request):
         'supplier': total_supplier,
         'buyer': total_buyer,
         'order': total_order,
-        'orders': orders_qs,
+        'orders': orders_qs[:20],
         'delivery_count': total_delivery,
         'drop_count': total_drop,
         'season_count': total_season,

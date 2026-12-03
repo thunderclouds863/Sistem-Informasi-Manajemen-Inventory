@@ -1,0 +1,7 @@
+username,password,role
+demo_admin,demo123,admin
+supplier1,demo123,supplier
+supplier2,demo123,supplier
+supplier3,demo123,supplier
+buyer1,demo123,buyer
+buyer2,demo123,buyer

@@ -445,11 +445,12 @@ class OrderListView(RoleContextMixin, ListView):
                 qs = qs.filter(supplier__user=user)
             elif user.is_buyer:
                 qs = qs.filter(buyer__user=user)
-        return qs
+        return qs[:50]
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['order'] = self.get_queryset()
+        # PERF-FIX: Reuse object_list (avoid duplicate full-table query)
+        context['order'] = context['object_list']
         context['status_choices'] = Order.STATUS_CHOICE
         return context
 
@@ -509,4 +510,4 @@ class DeliveryListView(RoleContextMixin, ListView):
                 qs = qs.filter(order__supplier__user=user)
             elif user.is_buyer:
                 qs = qs.filter(order__buyer__user=user)
-        return qs
+        return qs[:50]
